@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "tsx --test tests/*.test.ts",
+    "test:a": "tsx --test tests/add.test.ts",
+    "test:b": "tsx --test tests/query.test.ts",
+    "test:c": "tsx --test tests/modify.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

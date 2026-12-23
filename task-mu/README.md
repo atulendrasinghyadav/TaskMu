@@ -1,78 +1,35 @@
-# React + TypeScript + Vite
+# Todo Git Lab
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A team exercise: build a small **Todo manager in TypeScript** while practising
+**Git branches, pull requests and merge conflicts**.
 
-Currently, two official plugins are available:
+| Person | Branch | Feature | Test command |
+|---|---|---|---|
+| A | `feature/add-items` | `add`, `addMany` | `npm run test:a` |
+| B | `feature/get-filter` | `getAll`, `getById`, `filter` | `npm run test:b` |
+| C | `feature/update-delete` | `update`, `toggle`, `remove`, `removeCompleted`, `markAllDone`, `clearAll` | `npm run test:c` |
+| D | `main` | Merges the pull requests and **resolves the conflicts** | `npm test` |
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
-
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+## Quick start
+```bash
+git clone <your-repo-url>
+cd todo-git-lab
+npm install
+npm test          # everything is red at the start. That is expected.
+npm start         # runs src/index.ts
 ```
+Requires Node.js 20 or newer.
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Where to write code
+Everything happens in **`src/todo.ts`** (and a demo line in `src/index.ts`).
+Look for the lines that say `>>> ADD YOUR ... BELOW THIS LINE <<<`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Read the full step-by-step guide (PDF) before you start.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+## Useful commands
+| Command | What it does |
+|---|---|
+| `npm run check` | TypeScript type-check (finds mistakes without running) |
+| `npm test` | Runs all tests |
+| `npm run test:a` / `test:b` / `test:c` | Runs only your tests |
+| `npm start` | Runs the demo program |

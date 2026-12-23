@@ -1,6 +1,6 @@
 function App(){
     return(
-        <div>Hi bro</div>
+        <div>Hi bro, How you doing</div>
     );
 }
 
