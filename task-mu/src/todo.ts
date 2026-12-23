@@ -103,89 +103,10 @@ export class TodoManager {
   // ----- end of Person A -----
 
   // ----- Person B: getAll, getById, and filter -----
-  getAll(): Todo[] {
-    return this.todos.map((t) => ({ ...t }));
-  }
 
-  getById(id: number): Todo | undefined {
-    const found = this.todos.find((t) => t.id === id);
-    return found ? { ...found } : undefined;
-  }
-
-  filter(options: TodoFilter = {}): Todo[] {
-    const search = options.search?.toLowerCase();
-    return this.todos
-      .filter((t) => {
-        if (options.done !== undefined && t.done !== options.done) {
-          return false;
-        }
-        if (options.priority !== undefined && t.priority !== options.priority) {
-          return false;
-        }
-        if (search !== undefined && !t.title.toLowerCase().includes(search)) {
-          return false;
-        }
-        return true;
-      })
-      .map((t) => ({ ...t }));
-  }
   // ----- end of Person B -----
 
   // ----- Person C: update, toggle, remove, removeCompleted, markAllDone, clearAll -----
-  update(id: number, patch: TodoUpdate): Todo {
-    const todo = this.todos.find((t) => t.id === id);
-    if (!todo) {
-      throw new Error(`Todo ${id} not found`);
-    }
-    if (patch.title !== undefined) {
-      todo.title = patch.title;
-    }
-    if (patch.done !== undefined) {
-      todo.done = patch.done;
-    }
-    if (patch.priority !== undefined) {
-      todo.priority = patch.priority;
-    }
-    return { ...todo };
-  }
-
-  toggle(id: number): Todo {
-    const todo = this.todos.find((t) => t.id === id);
-    if (!todo) {
-      throw new Error(`Todo ${id} not found`);
-    }
-    todo.done = !todo.done;
-    return { ...todo };
-  }
-
-  remove(id: number): boolean {
-    const index = this.todos.findIndex((t) => t.id === id);
-    if (index === -1) {
-      return false;
-    }
-    this.todos.splice(index, 1);
-    return true;
-  }
-
-  removeCompleted(): number {
-    const before = this.todos.length;
-    this.todos = this.todos.filter((t) => !t.done);
-    return before - this.todos.length;
-  }
-
-  markAllDone(): number {
-    let changed = 0;
-    for (const todo of this.todos) {
-      if (!todo.done) {
-        todo.done = true;
-        changed++;
-      }
-    }
-    return changed;
-  }
-
-  clearAll(): void {
-    this.todos = [];
-  }
+ 
   // ----- end of Person C -----
 }
